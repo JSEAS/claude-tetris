@@ -1,0 +1,44 @@
+name: Claude Issue Triage
+
+on:
+  issues:
+    types: [opened, edited]
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write       # necesario: aplicar labels + comentar
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Triage
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: '--allowed-tools "Bash(gh issue *),Bash(gh label *)"'
+          prompt: |
+            Analiza el issue #${{ github.event.issue.number }} del repo ${{ github.repository }}.
+
+            Título: ${{ github.event.issue.title }}
+
+            Pasos:
+            1. Lee el cuerpo del issue con: gh issue view ${{ github.event.issue.number }}
+            2. Asigna 1-3 labels SOLO de esta lista fija (no crees labels nuevos):
+               bug, feature, enhancement, question, documentation, performance, ui.
+               Aplícalos con: gh issue edit ${{ github.event.issue.number }} --add-label "<label>"
+            3. Publica un comentario en español con un diagnóstico general del problema
+               usando: gh issue comment ${{ github.event.issue.number }} --body "<diagnóstico>"
+
+            El diagnóstico debe incluir:
+            - Resumen del problema/solicitud.
+            - Archivos probables a tocar (game.js, index.html, style.css según el caso).
+            - Causa raíz o enfoque sugerido a alto nivel.
+            - Riesgos/acoplamientos (ej: COLS/ROWS/BLOCK deben seguir sincronizados con el
+              canvas en index.html).
+            Mantén el comentario conciso y en español.
