@@ -42,3 +42,8 @@ jobs:
             - Riesgos/acoplamientos (ej: COLS/ROWS/BLOCK deben seguir sincronizados con el
               canvas en index.html).
             Mantén el comentario conciso y en español.
+
+            El comentario debe estar escrito en Markdown válido que GitHub pueda
+            renderizar correctamente: usa encabezados (##), listas con viñetas (-),
+            **negritas** para resaltar, y bloques de código con ``` para nombres de
+            archivos o fragmentos de código (ej: `game.js`).
