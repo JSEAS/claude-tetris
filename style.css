@@ -253,3 +253,58 @@ body.light-mode .toggle-thumb {
 body.light-mode #restart-btn:hover {
   background: #6a8fd4;
 }
+
+/* ---- Selector de skin ---- */
+.skin-select {
+  width: 100%;
+  background: var(--kbd-bg);
+  color: var(--color);
+  border: 1px solid var(--canvas-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.skin-select:hover,
+.skin-select:focus {
+  border-color: var(--value-color);
+}
+
+/* ---- Skin Neon: UI del panel ---- */
+body.skin-neon {
+  --bg: #000010;
+  --color: #e0e0ff;
+  --title-color: #00ffff;
+  --title-shadow: rgba(0, 255, 255, 0.7);
+  --canvas-bg: #000000;
+  --canvas-border: #003366;
+  --label-color: #004488;
+  --value-color: #00ffff;
+  --kbd-bg: #001133;
+  --kbd-border: #002266;
+  --kbd-color: #88aaff;
+  --controls-color: #5566aa;
+  --overlay-bg: rgba(0, 0, 20, 0.85);
+  --restart-bg: #00ffff;
+  --restart-color: #000010;
+  --toggle-track-bg: #001133;
+  --toggle-thumb-bg: #00ffff;
+}
+
+body.skin-neon #board,
+body.skin-neon #next-canvas {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), 0 0 60px rgba(0, 100, 255, 0.2);
+  border-color: #003366;
+}
+
+body.skin-neon .game-title {
+  text-shadow: 0 0 10px #00ffff, 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+body.skin-neon #restart-btn:hover {
+  background: #66ffff;
+}
